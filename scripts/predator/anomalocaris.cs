@@ -4,7 +4,8 @@ public partial class anomalocaris : Area2D
 {
 	[Export] private creature_player _player;
 
-	[Export] private float _speedFactor = 250;
+	[Export] private float _speedFactor = 0.5f;
+	[Export] private float _YCutoff = 250;
 
 	private float _speed;
 
@@ -32,6 +33,7 @@ public partial class anomalocaris : Area2D
 	private void CatchPlayer()
 	{
 		Vector2 playerPosition = _player.GlobalPosition;
+		if (playerPosition.Y > _YCutoff) return;
 		_speed = Mathf.Abs(playerPosition.Y * _speedFactor);
 		GD.Print( _speed);
 		GlobalPosition = new Vector2(playerPosition.X - GetNode<Sprite2D>("Sprite2D").GetRect().Size.X / 2, -100);
@@ -45,7 +47,7 @@ public partial class anomalocaris : Area2D
 		if (!_active) return;
 		Vector2 newPos = GlobalPosition;
 		Sprite2D child = GetNode<Sprite2D>("Sprite2D");
-		if (_movingDown && GlobalPosition.Y < 550)
+		if (_movingDown && GlobalPosition.Y < _YCutoff)
 		{
 			newPos.Y += (float)delta * _speed;
 			if (_caught)
@@ -55,7 +57,7 @@ public partial class anomalocaris : Area2D
 				_player.Caught = true;
 				_movingDown = false;
 			}
-		} else if (_movingDown && GlobalPosition.Y > 550)
+		} else if (_movingDown && GlobalPosition.Y > _YCutoff)
 		{
 			_movingDown = false;
 		} else if (!_movingDown && GlobalPosition.Y > -GetNode<CollisionShape2D>("CollisionShape2D").Shape.GetRect().Size.Y)
