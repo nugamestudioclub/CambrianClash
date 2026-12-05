@@ -87,8 +87,9 @@ visible = false
 position = Vector2(576, 520)
 
 [node name="anomalocaris" parent="." unique_id=1255024896 node_paths=PackedStringArray("_player") instance=ExtResource("8_e6sb2")]
-position = Vector2(507, -55)
+position = Vector2(-1, 0)
 _player = NodePath("../creature_player")
+_speedFactor = 0.5
 
 [node name="opabinia" parent="." unique_id=1942027446 instance=ExtResource("18_ty61s")]
 position = Vector2(50, -38)
