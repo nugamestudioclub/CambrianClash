@@ -4,7 +4,12 @@ public partial class anomalocaris : Area2D
 {
 	[Export] private creature_player _player;
 
-	[Export] private float _speed = 250;
+	[Export] private float _speedFactor = 0.5f;
+	[Export] private float _YCutoff = 250;
+
+	private float _targetY;
+
+	private float _speed;
 
 	private bool _active;
 	private bool _movingDown = true;
@@ -30,7 +35,11 @@ public partial class anomalocaris : Area2D
 	private void CatchPlayer()
 	{
 		Vector2 playerPosition = _player.GlobalPosition;
-		GlobalPosition = new Vector2(playerPosition.X - GetNode<Sprite2D>("Sprite2D").GetRect().Size.X / 2, -100);
+		if (playerPosition.Y > _YCutoff) return;
+		_targetY = playerPosition.Y;
+		_speed = Mathf.Abs(playerPosition.Y * _speedFactor);
+		GD.Print( _speed);
+		GlobalPosition = new Vector2(playerPosition.X - GetNode<Sprite2D>("Sprite2D").GetRect().Size.X / 2, -GetNode<CollisionShape2D>("CollisionShape2D").Shape.GetRect().Size.Y);
 		_active = true;
 		_movingDown = true;
 	}
@@ -41,7 +50,7 @@ public partial class anomalocaris : Area2D
 		if (!_active) return;
 		Vector2 newPos = GlobalPosition;
 		Sprite2D child = GetNode<Sprite2D>("Sprite2D");
-		if (_movingDown && GlobalPosition.Y < 550)
+		if (_movingDown && GlobalPosition.Y < _targetY - GetNode<CollisionShape2D>("CollisionShape2D").Shape.GetRect().Size.Y / 3)
 		{
 			newPos.Y += (float)delta * _speed;
 			if (_caught)
@@ -49,13 +58,14 @@ public partial class anomalocaris : Area2D
 				Vector2 playerPosition = new Vector2(_player.GlobalPosition.X, newPos.Y + child.GetRect().Size.Y);
 				_player.GlobalPosition = playerPosition;
 				_player.Caught = true;
+				_movingDown = false;
 			}
-		} else if (_movingDown && GlobalPosition.Y > 550)
+		} else if (_movingDown && GlobalPosition.Y > _targetY - GetNode<CollisionShape2D>("CollisionShape2D").Shape.GetRect().Size.Y / 3)
 		{
 			_movingDown = false;
-		} else if (!_movingDown && GlobalPosition.Y > -100)
+		} else if (!_movingDown && GlobalPosition.Y > -GetNode<CollisionShape2D>("CollisionShape2D").Shape.GetRect().Size.Y)
 		{
-			newPos.Y -= (float)delta *  _speed;
+			newPos.Y -= (float)delta *  350;
 			if (_caught)
 			{
 				Vector2 playerPosition = new Vector2(_player.GlobalPosition.X, newPos.Y + child.GetRect().Size.Y);
@@ -63,7 +73,7 @@ public partial class anomalocaris : Area2D
 			}
 			
 			
-		} else if (!_movingDown && GlobalPosition.Y <= -100)
+		} else if (!_movingDown && GlobalPosition.Y <= -GetNode<CollisionShape2D>("CollisionShape2D").Shape.GetRect().Size.Y)
 		{
 			_active = false;
 			if (_caught)

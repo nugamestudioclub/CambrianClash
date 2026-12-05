@@ -22,7 +22,7 @@
 [node name="level" type="Node2D" unique_id=854538153]
 
 [node name="creature_player" parent="." unique_id=794040658 instance=ExtResource("1_geeqx")]
-position = Vector2(960, 584)
+position = Vector2(722, 228)
 _invincibilityTime = 0.0
 
 [node name="ceiling" parent="." unique_id=1206576644 groups=["border"] instance=ExtResource("2_6g0ag")]
@@ -68,7 +68,7 @@ position = Vector2(56, -16)
 [node name="HUD" parent="." unique_id=1201257330 instance=ExtResource("9_ar8n3")]
 
 [node name="background" parent="." unique_id=1509242981 instance=ExtResource("10_f8c6c")]
-scroll_offset = Vector2(0, -24)
+scroll_offset = Vector2(4, -15)
 
 [node name="AudioStreamPlayer" parent="." unique_id=132485224 instance=ExtResource("11_r5daq")]
 
@@ -87,8 +87,9 @@ visible = false
 position = Vector2(576, 520)
 
 [node name="anomalocaris" parent="." unique_id=1255024896 node_paths=PackedStringArray("_player") instance=ExtResource("8_e6sb2")]
-position = Vector2(507, -55)
+position = Vector2(108, -229)
 _player = NodePath("../creature_player")
 
-[node name="opabinia" parent="." unique_id=1942027446 instance=ExtResource("18_ty61s")]
-position = Vector2(50, -38)
+[node name="opabinia" parent="." unique_id=1942027446 node_paths=PackedStringArray("_player") instance=ExtResource("18_ty61s")]
+position = Vector2(-66, 39)
+_player = NodePath("../creature_player")

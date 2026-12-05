@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://x7gaf6yequd0"]
 
 [ext_resource type="Script" uid="uid://bfliv5ret253s" path="res://scripts/predator/opabinia.cs" id="1_iafkl"]
-[ext_resource type="Texture2D" uid="uid://bt2pvljand161" path="res://assets/spritesheets/icon.svg" id="2_exwcf"]
+[ext_resource type="Texture2D" uid="uid://b18pm0qiupji2" path="res://assets/spritesheets/opabinia.png" id="2_exwcf"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_iytv5"]
 size = Vector2(115, 80)
@@ -11,7 +11,8 @@ collision_layer = 24
 script = ExtResource("1_iafkl")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1811798809]
-scale = Vector2(0.890625, 0.609375)
+position = Vector2(-1.000001, -1.4305114e-06)
+scale = Vector2(1.0344827, 1.0000001)
 texture = ExtResource("2_exwcf")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1374384315]

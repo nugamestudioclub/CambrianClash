@@ -87,8 +87,7 @@ public partial class creature_player : CharacterBody2D
 	
 	public void Die()
 	{
-		GD.Print(_invincibilityTimer > 0, "Invincibility");
-		if (_invincibilityTimer > 0) return;
+		if (_invincibilityTimer > 0 || _dead) return;
 		_dead = true;
 		Velocity = Vector2.Zero;
 		Position = new Vector2(-100, -100);
