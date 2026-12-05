@@ -36,7 +36,7 @@ public partial class anomalocaris : Area2D
 		if (playerPosition.Y > _YCutoff) return;
 		_speed = Mathf.Abs(playerPosition.Y * _speedFactor);
 		GD.Print( _speed);
-		GlobalPosition = new Vector2(playerPosition.X - GetNode<Sprite2D>("Sprite2D").GetRect().Size.X / 2, -100);
+		GlobalPosition = new Vector2(playerPosition.X - GetNode<Sprite2D>("Sprite2D").GetRect().Size.X / 2, -GetNode<CollisionShape2D>("CollisionShape2D").Shape.GetRect().Size.Y);
 		_active = true;
 		_movingDown = true;
 	}
