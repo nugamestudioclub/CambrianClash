@@ -16,6 +16,8 @@ public partial class anomalocaris : Area2D
 
 	private bool _caught;
 	private Timer _timer;
+	
+	
 	// Called when the node enters the scene tree for the first time.
 	public override void _Ready()
 	{

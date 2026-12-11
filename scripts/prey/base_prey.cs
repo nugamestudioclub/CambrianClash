@@ -23,6 +23,7 @@ public partial class base_prey : CharacterBody2D
 	private int _speed = 50;
 	private int _velocityCap = 150;
 	private float _gravityFactor = 0.1f;
+	private int _randomFactor = GD.RandRange(1,2);
 
 	private Sprite2D _sprite2D;
 	private Area2D _area2D;
@@ -40,6 +41,12 @@ public partial class base_prey : CharacterBody2D
 		_area2D.AreaEntered += _OnArea2DAreaEntered;
 
 		_area2D.BodyEntered += _OnArea2DBodyEntered;
+		
+		if (_randomFactor == 1)
+		{
+			_dir = Vector2.Left;
+			_sprite2D.FlipH = false;
+		}
 	}
 
 	public override void _PhysicsProcess(double delta)

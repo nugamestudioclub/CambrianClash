@@ -2,27 +2,25 @@
 
 [ext_resource type="PackedScene" uid="uid://b4kkc38c1jbna" path="res://scenes/player/creature_player.tscn" id="1_geeqx"]
 [ext_resource type="PackedScene" uid="uid://6pw6fwxvjyk1" path="res://scenes/Terrain/ceiling.tscn" id="2_6g0ag"]
-[ext_resource type="PackedScene" uid="uid://dmodtjvmb8utw" path="res://scenes/prey/enemy.tscn" id="2_64rc8"]
 [ext_resource type="PackedScene" uid="uid://grc7jlm32oca" path="res://scenes/Terrain/floor.tscn" id="2_uprrs"]
 [ext_resource type="PackedScene" uid="uid://cpshm4d3pyiod" path="res://scenes/Terrain/border_1.tscn" id="3_uprrs"]
 [ext_resource type="PackedScene" uid="uid://d00kqpu4tdmsh" path="res://scenes/Terrain/semisolid.tscn" id="5_6g0ag"]
 [ext_resource type="PackedScene" uid="uid://mv8ty3q8l64q" path="res://scenes/prey/base_prey.tscn" id="7_lyedj"]
 [ext_resource type="PackedScene" uid="uid://cp3nwlv6xwjhr" path="res://scenes/predator/anomalocaris.tscn" id="8_e6sb2"]
-[ext_resource type="PackedScene" uid="uid://iqpr1sjfl228" path="res://scenes/plankton/plankton_simple.tscn" id="8_fjqxx"]
 [ext_resource type="PackedScene" uid="uid://djdmorwc0d81u" path="res://scenes/UI/canvas_layer.tscn" id="9_ar8n3"]
 [ext_resource type="PackedScene" uid="uid://dp3oem1xvxo5a" path="res://scenes/backgrounds/placeholder_background.tscn" id="10_f8c6c"]
 [ext_resource type="PackedScene" uid="uid://ci86dg4tkkooe" path="res://scenes/audio/bg placeholder.tscn" id="11_r5daq"]
 [ext_resource type="PackedScene" uid="uid://1iwx42aebjyb" path="res://scenes/hazards/prey_spawner.tscn" id="12_gseu1"]
 [ext_resource type="PackedScene" uid="uid://bg1li1xgobl2i" path="res://scenes/UI/pause_screen.tscn" id="13_20a5f"]
 [ext_resource type="PackedScene" uid="uid://cyxofap186m2g" path="res://scenes/player/player_spawner.tscn" id="13_suytb"]
-[ext_resource type="Script" uid="uid://domsdrfspoir1" path="res://scripts/hazards/enemy_spawner.cs" id="13_ty61s"]
 [ext_resource type="PackedScene" uid="uid://ckhmucpoj8gcs" path="res://scenes/Terrain/wall.tscn" id="14_fafu6"]
 [ext_resource type="PackedScene" uid="uid://x7gaf6yequd0" path="res://scenes/predator/opabinia.tscn" id="18_ty61s"]
+[ext_resource type="PackedScene" uid="uid://ctd6hue6r7elc" path="res://scenes/plankton/plank_spawner.tscn" id="18_yf5nq"]
 
 [node name="level" type="Node2D" unique_id=854538153]
 
 [node name="creature_player" parent="." unique_id=794040658 instance=ExtResource("1_geeqx")]
-position = Vector2(722, 228)
+position = Vector2(736, 248)
 _invincibilityTime = 0.0
 
 [node name="ceiling" parent="." unique_id=1206576644 groups=["border"] instance=ExtResource("2_6g0ag")]
@@ -31,17 +29,11 @@ position = Vector2(169, -61)
 [node name="StaticBody2D" parent="." unique_id=538458320 instance=ExtResource("2_uprrs")]
 position = Vector2(168, 616)
 
-[node name="enemy" parent="." unique_id=522258361 instance=ExtResource("2_64rc8")]
-position = Vector2(856, 312)
-
-[node name="enemy2" parent="." unique_id=1665243833 instance=ExtResource("2_64rc8")]
-position = Vector2(320, 128)
-
-[node name="enemy3" parent="." unique_id=1011382567 instance=ExtResource("2_64rc8")]
-position = Vector2(216, 392)
-
 [node name="StaticBody2D2" parent="." unique_id=1877088251 instance=ExtResource("5_6g0ag")]
-position = Vector2(576, 344)
+position = Vector2(232, 145)
+
+[node name="StaticBody2D3" parent="." unique_id=927095371 instance=ExtResource("5_6g0ag")]
+position = Vector2(864, 352)
 
 [node name="border1" parent="." unique_id=1416470455 groups=["border"] instance=ExtResource("3_uprrs")]
 position = Vector2(-48, -40)
@@ -62,19 +54,18 @@ position = Vector2(840, 192)
 top_level = false
 position = Vector2(144, 280)
 
-[node name="plankton_simple" parent="." unique_id=179979171 instance=ExtResource("8_fjqxx")]
-position = Vector2(56, -16)
-
 [node name="HUD" parent="." unique_id=1201257330 instance=ExtResource("9_ar8n3")]
 
 [node name="background" parent="." unique_id=1509242981 instance=ExtResource("10_f8c6c")]
-scroll_offset = Vector2(4, -15)
+scroll_offset = Vector2(0, -15)
 
 [node name="AudioStreamPlayer" parent="." unique_id=132485224 instance=ExtResource("11_r5daq")]
 
 [node name="enemy_spawner" parent="." unique_id=689052931 instance=ExtResource("12_gseu1")]
-position = Vector2(584, 304)
-script = ExtResource("13_ty61s")
+position = Vector2(240, 104)
+
+[node name="enemy_spawner2" parent="." unique_id=1913823746 instance=ExtResource("12_gseu1")]
+position = Vector2(864, 312)
 
 [node name="player_spawner" parent="." unique_id=1658940122 instance=ExtResource("13_suytb")]
 position = Vector2(576, -29)
@@ -84,12 +75,16 @@ layer = 0
 visible = false
 
 [node name="wall" parent="." unique_id=1635982650 instance=ExtResource("14_fafu6")]
-position = Vector2(576, 520)
+position = Vector2(580, 536)
+
+[node name="opabinia" parent="." unique_id=1942027446 node_paths=PackedStringArray("_player") instance=ExtResource("18_ty61s")]
+position = Vector2(-66, 39)
+_player = NodePath("../creature_player")
+_speed = 5.0
 
 [node name="anomalocaris" parent="." unique_id=1255024896 node_paths=PackedStringArray("_player") instance=ExtResource("8_e6sb2")]
 position = Vector2(108, -229)
 _player = NodePath("../creature_player")
 
-[node name="opabinia" parent="." unique_id=1942027446 node_paths=PackedStringArray("_player") instance=ExtResource("18_ty61s")]
-position = Vector2(-66, 39)
-_player = NodePath("../creature_player")
+[node name="plankSpawner" parent="." unique_id=1877189762 instance=ExtResource("18_yf5nq")]
+position = Vector2(32, -38)

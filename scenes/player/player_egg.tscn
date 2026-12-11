@@ -1,14 +1,19 @@
 [gd_scene format=3 uid="uid://dbcb7uebepe57"]
 
 [ext_resource type="Script" uid="uid://bb8cc4110qe7u" path="res://scripts/player/PlayerEgg.cs" id="1_frxfa"]
+[ext_resource type="Texture2D" uid="uid://cwu7wks2w88fd" path="res://assets/spritesheets/egg-7959096_960_720.png" id="2_p10fa"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_i8x7f"]
 
-[node name="player_egg" type="CharacterBody2D" unique_id=1639622784 node_paths=PackedStringArray("_hitBox")]
+[node name="player_egg" type="CharacterBody2D" unique_id=1639622784]
 collision_layer = 256
 collision_mask = 4
 script = ExtResource("1_frxfa")
-_hitBox = NodePath("Area2D")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1729112481]
+position = Vector2(-4.7683716e-07, -1.4305115e-06)
+scale = Vector2(0.04444444, 0.044444438)
+texture = ExtResource("2_p10fa")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1211156549]
 shape = SubResource("CircleShape2D_i8x7f")

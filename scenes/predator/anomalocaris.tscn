@@ -3,8 +3,9 @@
 [ext_resource type="Texture2D" uid="uid://b1myifwnikgjb" path="res://assets/spritesheets/anomalocaris.png" id="1_gcthf"]
 [ext_resource type="Script" uid="uid://blg0iqdmqyt7" path="res://scripts/predator/anomalocaris.cs" id="1_wcplv"]
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_iytv5"]
-size = Vector2(209.5, 203.25)
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_exwcf"]
+radius = 75.625
+height = 196.75
 
 [node name="anomalocaris" type="Area2D" unique_id=1255024896]
 script = ExtResource("1_wcplv")
@@ -14,5 +15,5 @@ position = Vector2(103, 103)
 texture = ExtResource("1_gcthf")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=263031331]
-position = Vector2(104, 101.625)
-shape = SubResource("RectangleShape2D_iytv5")
+position = Vector2(108.375, 101.625)
+shape = SubResource("CapsuleShape2D_exwcf")

@@ -10,11 +10,12 @@ public partial class opabinia : Area2D
 	private Timer _timer;
 	private Vector2 _velocity = Vector2.Zero;
 	private Random _random = new Random();
+	private Sprite2D _sprite2D;
 
-	
 	// Called when the node enters the scene tree for the first time.
 	public override void _Ready()
 	{
+		_sprite2D = GetNode<Sprite2D>("Sprite2D");
 		AreaEntered += OnAreaEntered;
 		_timer = new Timer
 		{
@@ -31,7 +32,8 @@ public partial class opabinia : Area2D
 
 	public void StartRoam()
 	{
-	    _dir = Vector2.Right;
+		_dir = Vector2.Right;
+		_sprite2D.FlipH = false;
 		GlobalPosition = new Vector2(40, _random.NextSingle() * 200);
 		_active = true;
 		_velocity = _dir * _speed;
@@ -45,6 +47,7 @@ public partial class opabinia : Area2D
 		if (GlobalPosition.X < -60)
 		{
 			_dir = Vector2.Right;
+			_sprite2D.FlipH = false;
 			_velocity = _dir * _speed;
 			GlobalPosition += new Vector2(0, 200);
 		}
@@ -52,6 +55,7 @@ public partial class opabinia : Area2D
 		if (GlobalPosition.X > 1200)
 		{
 			_dir = Vector2.Left;
+			_sprite2D.FlipH = true;
 			_velocity = _dir * _speed;
 			GlobalPosition += new Vector2(0, 200);
 		}

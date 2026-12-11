@@ -3,8 +3,9 @@
 [ext_resource type="Script" uid="uid://bfliv5ret253s" path="res://scripts/predator/opabinia.cs" id="1_iafkl"]
 [ext_resource type="Texture2D" uid="uid://b18pm0qiupji2" path="res://assets/spritesheets/opabinia.png" id="2_exwcf"]
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_iytv5"]
-size = Vector2(115, 80)
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_exwcf"]
+radius = 24.0
+height = 80.0
 
 [node name="opabinia" type="Area2D" unique_id=1942027446 groups=["predator"]]
 collision_layer = 24
@@ -16,4 +17,5 @@ scale = Vector2(1.0344827, 1.0000001)
 texture = ExtResource("2_exwcf")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1374384315]
-shape = SubResource("RectangleShape2D_iytv5")
+rotation = 1.5707964
+shape = SubResource("CapsuleShape2D_exwcf")
