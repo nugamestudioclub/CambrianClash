@@ -111,8 +111,7 @@ public partial class creature_player : CharacterBody2D
 		if (_invincibilityTimer <= 0)
 			_invincibilityTimer = 0.0f;
 		Vector2 velocity = Velocity;
-		Vector2 hitDirection = Input.GetVector("a", "d", "w", "s");
-
+		Vector2 hitDirection = Input.GetVector("attack_left", "attack_right", "attack_up", "attack_down");
 		if (hitDirection == new Vector2(0, -1))
 		{
 			_hitbox.Position = _up.Position;
