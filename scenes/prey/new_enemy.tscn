@@ -1,17 +1,45 @@
-[gd_scene format=3 uid="uid://3twrvv2ohfx5"]
+[gd_scene format=3 uid="uid://clbbs1op1amia"]
 
-[ext_resource type="PackedScene" uid="uid://dmodtjvmb8utw" path="res://scenes/prey/enemy.tscn" id="1_2pikx"]
-[ext_resource type="Script" uid="uid://bdjd2eq06p7fc" path="res://scripts/prey/prey.cs" id="1_m0kxd"]
+[ext_resource type="PackedScene" uid="uid://b23usqqeiy5tw" path="res://scenes/prey/enemy.tscn" id="1_2pikx"]
+
+[sub_resource type="CSharpScript" id="CSharpScript_kb3um"]
+script/source = "using Godot;
+
+namespace CambrianClash.scripts.prey;
+
+public partial class new_enemy : CharacterBody2D
+{
+	private float _knockbackPower = 150;
+	[Export] private area_2d _enemy;
+	// Called when the node enters the scene tree for the first time.
+	private void Knockback()
+	{
+		Vector2 velocity = Velocity;
+		velocity = new Vector2(-1, 0);
+		Vector2 knockbackDirection = velocity.Normalized() * _knockbackPower;
+		velocity = knockbackDirection;
+		MoveAndSlide();
+	}
+	public override void _Ready()
+	{
+		_enemy.Hit += Knockback;
+	}
+
+	
+}"
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_yqk2v"]
 
 [node name="new_enemy" type="CharacterBody2D" unique_id=674692796 node_paths=PackedStringArray("_enemy")]
 collision_layer = 2
 collision_mask = 4
-script = ExtResource("1_m0kxd")
+script = SubResource("CSharpScript_kb3um")
 _enemy = NodePath("enemy")
 
 [node name="enemy" parent="." unique_id=1964379690 instance=ExtResource("1_2pikx")]
+_enemyState = null
+speed = null
+stop = null
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=24542927]
 shape = SubResource("RectangleShape2D_yqk2v")

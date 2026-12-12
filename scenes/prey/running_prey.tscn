@@ -1,0 +1,48 @@
+[gd_scene format=3 uid="uid://deglnkij3if6x"]
+
+[ext_resource type="Script" uid="uid://cgwuecmd6114c" path="res://scripts/prey/running_prey.cs" id="1_46wxh"]
+[ext_resource type="Texture2D" uid="uid://bt2pvljand161" path="res://assets/spritesheets/icon.svg" id="2_46wxh"]
+[ext_resource type="AudioStream" uid="uid://bb07egi77wyn8" path="res://assets/sound/soundEffects/freesound_community-gulp-48452.mp3" id="4_uib8q"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_i8x7f"]
+size = Vector2(32, 32)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_yu71y"]
+size = Vector2(34, 34)
+
+[node name="running_prey" type="CharacterBody2D" unique_id=1422661026 groups=["prey"]]
+top_level = true
+z_index = 1
+position = Vector2(1, 1)
+collision_layer = 128
+collision_mask = 12
+script = ExtResource("1_46wxh")
+_velocityCap = 200
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1586217583]
+position = Vector2(1.9073486e-06, 1.9073486e-06)
+scale = Vector2(0.265625, 0.265625)
+texture = ExtResource("2_46wxh")
+flip_h = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=662923645]
+shape = SubResource("RectangleShape2D_i8x7f")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=2107308536 groups=["prey"]]
+collision_layer = 2
+collision_mask = 5
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1660971907]
+shape = SubResource("RectangleShape2D_yu71y")
+debug_color = Color(0.9163169, 0.16699341, 0.5862099, 0.41960785)
+
+[node name="rightCast" type="RayCast2D" parent="." unique_id=1910819321]
+target_position = Vector2(18, 0)
+collision_mask = 134
+
+[node name="leftCast" type="RayCast2D" parent="." unique_id=1430269567]
+target_position = Vector2(-18, 0)
+collision_mask = 134
+
+[node name="sound" type="AudioStreamPlayer" parent="." unique_id=1402946905]
+stream = ExtResource("4_uib8q")

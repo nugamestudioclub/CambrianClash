@@ -65,7 +65,7 @@ public partial class anomalocaris : Area2D
 		} else if (_movingDown && GlobalPosition.Y > _targetY - GetNode<CollisionShape2D>("CollisionShape2D").Shape.GetRect().Size.Y / 3)
 		{
 			_movingDown = false;
-		} else if (!_movingDown && GlobalPosition.Y > -GetNode<CollisionShape2D>("CollisionShape2D").Shape.GetRect().Size.Y)
+		} else if (!_movingDown && GlobalPosition.Y > -GetNode<CollisionShape2D>("CollisionShape2D").Shape.GetRect().Size.Y - 100)
 		{
 			newPos.Y -= (float)delta *  350;
 			if (_caught)
@@ -75,7 +75,7 @@ public partial class anomalocaris : Area2D
 			}
 			
 			
-		} else if (!_movingDown && GlobalPosition.Y <= -GetNode<CollisionShape2D>("CollisionShape2D").Shape.GetRect().Size.Y)
+		} else if (!_movingDown && GlobalPosition.Y <= -GetNode<CollisionShape2D>("CollisionShape2D").Shape.GetRect().Size.Y- 100)
 		{
 			_active = false;
 			if (_caught)
