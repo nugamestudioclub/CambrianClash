@@ -28,3 +28,4 @@ text = "G A M E  O V E R"
 process_mode = 3
 stream = ExtResource("1_ujjcl")
 autoplay = true
+parameters/looping = true
