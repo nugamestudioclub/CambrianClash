@@ -1,11 +1,12 @@
 [gd_scene format=3 uid="uid://ce7elqjag6xgv"]
 
-[ext_resource type="AudioStream" uid="uid://g2dasynm0i2x" path="res://assets/sound/soundEffects/cambrain.wav" id="1_ujjcl"]
+[ext_resource type="AudioStream" uid="uid://2xfi1ce8ld3f" path="res://assets/sound/soundEffects/game over placeholder.mp3" id="1_ujjcl"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_lmo3u"]
 bg_color = Color(0.24313726, 0, 0, 1)
 
 [node name="gameOver" type="CanvasLayer" unique_id=650163]
+process_mode = 3
 
 [node name="Panel" type="Panel" parent="." unique_id=392489886]
 offset_left = -64.0
@@ -24,5 +25,6 @@ theme_override_font_sizes/font_size = 40
 text = "G A M E  O V E R"
 
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=478820862]
+process_mode = 3
 stream = ExtResource("1_ujjcl")
 autoplay = true
